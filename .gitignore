@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+mvp/artifacts/scores_sep.parquet
+mvp/artifacts/portfolio_sep.parquet
+mvp/artifacts/campanas_aprobadas.json
+mvp/artifacts/envios.csv
