@@ -130,6 +130,13 @@ def main() -> None:
             "RAZON_1": r_lists[0],
             "RAZON_2": r_lists[1],
             "RAZON_3": r_lists[2],
+            "SOW_ENT": pd.to_numeric(df["SOW_ENT"], errors="coerce").astype(np.float32),
+            "DEUDA_OTRAS": pd.to_numeric(df["deuda_otras_ent"], errors="coerce").astype(np.float32),
+            "AVANCE_CUOTAS": pd.to_numeric(df["AVANCE_MONTO_MAX"], errors="coerce").astype(np.float32),
+            "USO_TARJETA": pd.to_numeric(df["MTOUSO_TARJETA_RCC"], errors="coerce").astype(np.float32),
+            "TASA_ACTUAL": pd.to_numeric(df["TASA_MAXIMA_ACTUAL_ENT"], errors="coerce").astype(np.float32),
+            "INGRESO": pd.to_numeric(df["INGRESO"], errors="coerce").astype(np.float32),
+            "RATIOSALDO_3M": pd.to_numeric(df["RATIOSALDO_RCC_3M"], errors="coerce").astype(np.float32),
         }
     )
 

@@ -37,7 +37,8 @@ solu/
 │   ├── agente.py                   # Integración con Gemini 3.5 Flash Lite: descubrimiento de 4 perfiles/reglas, edición de copy y simulación de WhatsApp (+ respaldos).
 │   ├── campanas.py                 # Perfil estadístico agregado (cero PII), ejecución determinista de las reglas IA y simulador del embudo de Leads calientes.
 │   ├── datos.py                    # Carga y normalización de la cartera (.parquet/.csv) y persistencia ligera de aprobaciones.
-│   ├── build_scores_sep.py         # Script offline que construye `scores_sep.parquet` combinando probabilidades del ensamble + variables financieras + 3 razones TreeSHAP.
+│   ├── prepare_mvp_data.py         # Genera artefactos del ensamble y tablas de validación (`oof_deciles`, `oof_gain_curve`, `portfolio_sep`).
+│   ├── build_scores_sep.py         # Construye el archivo ligero `scores_sep.parquet` (~2 MB) con probabilidades, 7 variables financieras y 3 razones TreeSHAP.
 │   └── artifacts/                  # Solo tablas agregadas de validación (0 filas de clientes reales).
 │       ├── oof_deciles.parquet     # Tasa real vs probabilidad predicha y lift por decil (D10 → D1).
 │       └── oof_gain_curve.parquet  # Curva de ganancia acumulada (100 puntos) comparando el modelo frente a reglas clásicas y azar.
@@ -71,11 +72,12 @@ pip install -r requirements.txt
 streamlit run mvp/app.py
 ```
 
-### Reproducción offline del modelo predictivo (`src/`)
-Con los archivos oficiales de la competencia (`entrenamiento.csv`, `prueba.csv` y `plantilla_envio.csv`) ubicados en una carpeta local `data/` (excluida de Git) y las librerías de modelado (`lightgbm`, `xgboost`, `scikit-learn`, `polars`, `scipy`, `shap`):
+### Reproducción completa desde los CSV oficiales (`scores_sep.parquet` + submission Kaggle)
+Coloca los archivos oficiales de la competencia (`entrenamiento.csv`, `prueba.csv`, `plantilla_envio.csv`) en una carpeta local `data/` (excluida de Git) e instala las librerías de modelado (`lightgbm`, `xgboost`, `scikit-learn`, `polars`, `scipy`):
 ```bash
-python src/replicate_v2.py       # Reentrena el ensamble de 7 modelos y reproduce la submission oficial
-python mvp/build_scores_sep.py   # Genera el archivo ligero scores_sep.parquet con probabilidades y TreeSHAP
+python src/replicate_v2.py       # 1. Entrena el ensamble de 7 modelos y genera la submission oficial
+python mvp/prepare_mvp_data.py   # 2. Construye los artefactos de validación y el booster de septiembre
+python mvp/build_scores_sep.py   # 3. Genera mvp/artifacts/scores_sep.parquet (~2 MB) listo para subir a la app
 ```
 
 ---
